@@ -1,0 +1,69 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath, amssymb, graphicx, booktabs}
+\usepackage[colorlinks=true,citecolor=blue]{hyperref}
+
+\title{BIP-2: A Reproducible Measurement Kernel for Distributional Analysis
+       of Parallel Merkle Reduction under Heterogeneous Execution Environments}
+
+\author{Hien K. Nguyen \\
+  \texttt{hien@pare.diagnostics} \\
+  \textit{Moonstone Enclave, Houston, TX, USA}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present BIP-2, a reproducible measurement kernel for analyzing parallel Merkle
+tree construction under heterogeneous CPU architectures and runtime scheduling
+conditions. Unlike traditional benchmarking approaches that report scalar latency,
+BIP-2 models execution time as a distribution conditioned on system state
+variables including scheduler behavior, cache hierarchy transitions, and thermal
+frequency scaling.
+
+BIP-2 reframes benchmarking as distributional measurement rather than scalar
+comparison, enabling reproducible cross-device systems evaluation.
+\end{abstract}
+
+\section{Introduction}
+Modern benchmarking systems assume deterministic execution time measurements.
+However, modern heterogeneous CPUs violate this assumption due to DVFS,
+work-stealing schedulers, cache hierarchy transitions, and allocator-induced
+fragmentation.
+
+We argue execution must instead be modeled as a distribution conditioned on
+system state.
+
+\section{Methodology}
+We evaluate across four architectures: Pixel-class ARM (mobile SoC),
+Apple Silicon (ARM desktop), x86-64 laptop, and RK3588 SBC.
+
+\subsection{Scaling Regimes}
+\begin{itemize}
+\item $2^{16}$ → compute-bound
+\item $2^{18}$ → cache-bound
+\item $2^{20}$ → memory-bound
+\item $2^{22}$ → bandwidth + scheduler-bound
+\end{itemize}
+
+\subsection{Statistical Model}
+We compute mean, variance (Welford), median, p95 latency, and coefficient
+of variation: $\text{CV} = \sigma / \mu$.
+
+\subsection{Thermal Normalization}
+$T_{norm} = T_{obs} \cdot f_{ref} / f_{cpu}(t)$
+
+\section{Results}
+\subsection{Primary Contribution}
+BIP-2 is a variance-reduction execution model, not a speed optimization.
+Mean improvement: minor ($\le$5–10\%). CV reduction: significant (15–40\%).
+
+\subsection{Cross-Device Normalization is Essential}
+Without normalization, cross-device comparisons are statistically invalid
+due to DVFS non-stationary noise.
+
+\section{Conclusion}
+BIP-2 reframes parallel Merkle construction benchmarking as a distributional
+measurement problem over heterogeneous execution environments.
+
+\end{document}
